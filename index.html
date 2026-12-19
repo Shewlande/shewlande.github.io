@@ -1,277 +1,387 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>shewlande</title>
-  <style>
-    :root {
-      --bg: #08080b;
-      --card: #111117;
-      --border: #23232e;
-      --text: #f4f4f7;
-      --muted: #9a9aab;
-      --accent: #1db954;
-      --online: #23a55a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, #1b1726 0%, var(--bg) 62%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      padding: 1.25rem;
-    }
-    .card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-    .avatar-wrap {
-      position: relative;
-      width: 60px;
-      height: 60px;
-      flex-shrink: 0;
-    }
-    .avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      background: #1a1a24;
-      display: block;
-    }
-    .dot {
-      position: absolute;
-      right: 1px;
-      bottom: 1px;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--online);
-      border: 3px solid var(--card);
-    }
-    .name-row {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .username { font-size: 1.08rem; font-weight: 700; }
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.14rem 0.45rem;
-      border-radius: 6px;
-      background: #1d1b2b;
-      border: 1px solid #35304d;
-      color: #d7c7ff;
-      letter-spacing: 0.04em;
-    }
-    .sub { font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
-    .spotify {
-      display: flex;
-      gap: 0.85rem;
-      align-items: center;
-      padding: 0.9rem;
-      border-radius: 13px;
-      background: #0c0c11;
-      border: 1px solid var(--border);
-    }
-    .cover {
-      width: 66px;
-      height: 66px;
-      border-radius: 9px;
-      object-fit: cover;
-      background: #181820;
-      flex-shrink: 0;
-    }
-    .label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-    .track {
-      font-weight: 700;
-      font-size: 0.98rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .artist {
-      font-size: 0.84rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .bar {
-      height: 4px;
-      border-radius: 999px;
-      background: #22222d;
-      overflow: hidden;
-      margin-top: 0.6rem;
-    }
-    .bar > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.6s linear;
-    }
-    .times {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.28rem;
-      font-variant-numeric: tabular-nums;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>shewlande</title>
+<meta name="description" content="shewlande: canlı Discord durumu ve Spotify.">
+<meta name="theme-color" content="#07050f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌌%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#07050f; --violet:#8b5cff; --pink:#ff3d8b; --ice:#5cf2ff; --bone:#f4efff; --dim:#a79fc4;
+  --st:#80848e; --glow:139,92,255;
+  --mx:.5; --my:.5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--ink);color:var(--bone);
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  overflow-x:hidden;min-height:100vh;
+  display:grid;place-items:center;padding:32px 16px;
+}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.aurora{position:fixed;inset:-20%;z-index:0;filter:blur(70px) saturate(1.4);opacity:.75;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vmax;height:40vmax;left:-5%;top:-5%;background:radial-gradient(closest-side,rgba(139,92,255,.9),transparent)}
+.aurora i:nth-child(2){width:45vmax;height:45vmax;right:-8%;top:10%;background:radial-gradient(closest-side,rgba(255,61,139,.7),transparent);animation-duration:23s;animation-delay:-6s}
+.aurora i:nth-child(3){width:50vmax;height:30vmax;left:20%;bottom:-10%;background:radial-gradient(closest-side,rgba(92,242,255,.55),transparent);animation-duration:27s;animation-delay:-11s}
+@keyframes drift{to{transform:translate(8vmax,-6vmax) rotate(25deg) scale(1.25)}}
+.floor{position:fixed;left:-50%;right:-50%;bottom:-5%;height:55vh;z-index:0;pointer-events:none;
+  background:
+   linear-gradient(rgba(139,92,255,.35) 1px,transparent 1px) 0 0/100% 48px,
+   linear-gradient(90deg,rgba(139,92,255,.35) 1px,transparent 1px) 0 0/64px 100%;
+  transform:perspective(420px) rotateX(68deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);
+  animation:floor 3s linear infinite}
+@keyframes floor{to{background-position:0 48px,64px 0}}
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cursor{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--glow),.22),transparent);transition:background .8s;left:0;top:0;will-change:transform}
+
+main{position:relative;z-index:2;width:min(460px,100%);display:grid;gap:22px;perspective:1200px}
+
+.card{
+  position:relative;border-radius:30px;padding:2px;
+  background:conic-gradient(from var(--a,0deg),rgba(var(--glow),.0),rgba(var(--glow),.95),rgba(255,61,139,.8),rgba(92,242,255,.7),rgba(var(--glow),.0) 80%);
+  animation:spin 7s linear infinite;
+  transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform;
+  box-shadow:0 30px 80px -20px rgba(var(--glow),.55),0 0 0 1px rgba(255,255,255,.04);
+}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.inner{position:relative;border-radius:28px;background:rgba(12,8,26,.82);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);overflow:hidden;padding:30px 26px}
+.shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at calc(var(--sx,.5)*100%) calc(var(--sy,.5)*100%),rgba(255,255,255,.14),transparent 45%);mix-blend-mode:overlay}
+
+/* PROFIL */
+.hero{display:grid;justify-items:center;text-align:center;gap:14px}
+.avwrap{position:relative;width:148px;height:148px;transform:translateZ(60px)}
+.avwrap::before{content:"";position:absolute;inset:-14px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--st),transparent 30%,var(--st) 55%,transparent 80%,var(--st));
+  filter:blur(1px);animation:orbit 4s linear infinite;
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+.avwrap::after{content:"";position:absolute;inset:-14px;border-radius:50%;box-shadow:0 0 50px var(--st);opacity:.45;transition:box-shadow .6s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.avatar{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1a1330;border:4px solid #0c081a}
+.dot{position:absolute;right:4px;bottom:6px;width:34px;height:34px;border-radius:50%;background:var(--st);border:6px solid #0c081a;transition:background .5s;z-index:2}
+.dot.online::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--st);animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.dot.idle{background:radial-gradient(circle at 30% 30%,#0c081a 38%,var(--st) 40%)}
+.dot.dnd::before{content:"";position:absolute;left:5px;right:5px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#0c081a}
+.dot.offline::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#0c081a}
+
+h1{font-size:clamp(24px,7vw,31px);line-height:1.15;font-weight:800;letter-spacing:.01em;transform:translateZ(40px);
+  background:linear-gradient(100deg,#fff 10%,var(--ice) 40%,var(--pink) 70%,#fff 95%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite;position:relative;word-break:break-word}
+h1:hover{animation:sheen 6s ease-in-out infinite,glitch .35s steps(2) 2}
+@keyframes sheen{50%{background-position:100% 0}}
+@keyframes glitch{0%{transform:translateZ(40px) translate(2px,-1px);filter:drop-shadow(-3px 0 var(--pink)) drop-shadow(3px 0 var(--ice))}
+  100%{transform:translateZ(40px) translate(-2px,1px);filter:drop-shadow(3px 0 var(--pink)) drop-shadow(-3px 0 var(--ice))}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;transform:translateZ(30px)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;font-size:13.5px;font-weight:600;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--bone)}
+.chip.user{color:var(--dim);font-weight:500}
+.chip.clan{background:linear-gradient(135deg,rgba(139,92,255,.35),rgba(255,61,139,.3));border-color:rgba(255,255,255,.22);letter-spacing:.06em}
+.chip.clan svg{width:14px;height:14px}
+.chip .sd{width:9px;height:9px;border-radius:50%;background:var(--st);box-shadow:0 0 10px var(--st);transition:.5s}
+.custom{font-size:14px;color:var(--dim);min-height:1.2em;transform:translateZ(20px)}
+
+/* SPOTIFY */
+.sp-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:700;font-size:15px;position:relative;z-index:1}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.eq b{width:4px;border-radius:2px;background:#1ed760;height:4px;transition:height .3s}
+.live .eq b{animation:bar 1s ease-in-out infinite alternate}
+.eq b:nth-child(2){animation-delay:-.3s!important}.eq b:nth-child(3){animation-delay:-.6s!important}.eq b:nth-child(4){animation-delay:-.15s!important}
+@keyframes bar{from{height:3px}to{height:18px}}
+.sp-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(46px) saturate(1.8) brightness(.55);opacity:0;transition:opacity .9s;transform:scale(1.2)}
+.live .sp-bg{opacity:.85}
+.track{position:relative;z-index:1;display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:center}
+.art{position:relative;width:116px;height:116px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06);transform:translateZ(50px);box-shadow:0 18px 40px -10px #000}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.live .art{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateZ(50px) translateY(-6px) rotate(-1.5deg)}}
+.art.swap img{animation:swapin .7s cubic-bezier(.2,.9,.2,1)}
+@keyframes swapin{from{opacity:0;transform:scale(1.25) rotate(6deg);filter:blur(8px)}}
+.txt{min-width:0}
+.song,.artist,.album{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song{font-size:19px;font-weight:800;line-height:1.25}
+.artist{font-size:14.5px;color:#e4dcff;margin-top:3px}
+.album{font-size:12.5px;color:var(--dim);margin-top:3px}
+.txt.swap>*{animation:slidein .6s cubic-bezier(.2,.9,.2,1) backwards}
+.txt.swap>*:nth-child(2){animation-delay:.07s}.txt.swap>*:nth-child(3){animation-delay:.14s}
+@keyframes slidein{from{opacity:0;transform:translateX(22px)}}
+.prog{position:relative;z-index:1;margin-top:20px}
+.bar{position:relative;height:7px;border-radius:9px;background:rgba(255,255,255,.14);overflow:visible}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#1ed760,var(--ice),var(--pink));background-size:200% 100%;animation:flow 3s linear infinite}
+.fill::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 16px 4px rgba(92,242,255,.8)}
+@keyframes flow{to{background-position:200% 0}}
+.times{display:flex;justify-content:space-between;margin-top:9px;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.link{position:relative;z-index:1;display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:#1ed760;text-decoration:none;padding:7px 14px;border-radius:99px;border:1px solid rgba(30,215,96,.4);transition:.2s}
+.link:hover,.link:focus-visible{background:#1ed760;color:#07050f;outline:none}
+
+.empty{position:relative;z-index:1;display:grid;justify-items:center;gap:8px;padding:10px 0 4px;text-align:center}
+.empty .vinyl{width:84px;height:84px;border-radius:50%;background:repeating-radial-gradient(circle,#150f28 0 2px,#21183c 3px 4px);border:2px solid rgba(255,255,255,.08);position:relative;animation:orbit 9s linear infinite;animation-play-state:paused;opacity:.7}
+.empty .vinyl::after{content:"";position:absolute;inset:32px;border-radius:50%;background:var(--violet)}
+.empty strong{font-size:16px}.empty span{font-size:13.5px;color:var(--dim);max-width:30ch}
+.hidden{display:none!important}
+.foot{position:relative;z-index:2;text-align:center;font-size:12px;color:var(--dim);margin-top:4px}
+.foot .p{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1ed760;margin-right:6px;animation:ping2 1.6s ease-in-out infinite}
+.foot.err .p{background:var(--pink);animation:none}
+@keyframes ping2{50%{opacity:.25}}
+.skeleton .inner{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@media (max-width:420px){.track{grid-template-columns:92px 1fr;gap:14px}.art{width:92px;height:92px}.song{font-size:17px}}
+</style>
 </head>
-<body>
-  <main class="card">
-    <section class="profile">
-      <div class="avatar-wrap">
-        <img id="avatar" class="avatar" alt="Avatar" />
-        <span id="dot" class="dot" title="online"></span>
-      </div>
-      <div style="min-width: 0; flex: 1;">
-        <div class="name-row">
-          <div id="username" class="username">Yükleniyor...</div>
-          <span id="tag" class="tag" hidden></span>
+<body class="skeleton">
+<canvas id="sky"></canvas>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="floor"></div>
+<div class="cursor" id="cursor"></div>
+<div class="grain"></div>
+
+<main>
+  <section class="card tilt" aria-label="Discord profili">
+    <div class="inner">
+      <div class="shine"></div>
+      <div class="hero">
+        <div class="avwrap">
+          <img class="avatar" id="avatar" alt="Discord avatarı" width="148" height="148">
+          <span class="dot offline" id="dot" role="img" aria-label="Durum"></span>
         </div>
-        <div id="status" class="sub">Discord profili kontrol ediliyor</div>
-      </div>
-    </section>
-
-    <section class="spotify">
-      <img id="cover" class="cover" alt="Albüm kapağı" />
-      <div style="min-width: 0; flex: 1;">
-        <div class="label">Şu an bunu dinliyor</div>
-        <div id="track" class="track">Şu an bir şey çalmıyor</div>
-        <div id="artist" class="artist">Spotify kapalı veya gizli</div>
-        <div class="bar"><i id="progress"></i></div>
-        <div class="times">
-          <span id="elapsed">0:00</span>
-          <span id="duration">0:00</span>
+        <h1 id="name">𝕸𝖚𝖘𝖙𝖆𝖋𝖆𝖆(Evelynn OTP)</h1>
+        <div class="meta">
+          <span class="chip user" id="user">@shewlande</span>
+          <span class="chip clan" id="clan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg><span id="clanTag">ƤƝƘ</span></span>
+          <span class="chip"><span class="sd"></span><span id="stText">Yükleniyor</span></span>
         </div>
+        <p class="custom" id="custom"></p>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <script>
-    const DISCORD_ID = "756105070361444382";
-    const apiUrl = `https://api.lanyard.rest/v1/users/${DISCORD_ID}`;
+  <section class="card tilt" aria-label="Spotify" id="spCard">
+    <div class="inner">
+      <div class="sp-bg" id="spBg"></div>
+      <div class="shine"></div>
+      <div class="sp-head">
+        <div class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+        <span>Şu an bunu dinliyor</span>
+      </div>
 
-    const statusColors = {
-      online: "#23a55a",
-      idle: "#f0b232",
-      dnd: "#f23f43",
-      offline: "#80848e"
+      <div id="spOn" class="hidden">
+        <div class="track">
+          <div class="art" id="art"><img id="artImg" alt="Albüm kapağı"></div>
+          <div class="txt" id="txt">
+            <div class="song" id="song"></div>
+            <div class="artist" id="artist"></div>
+            <div class="album" id="album"></div>
+          </div>
+        </div>
+        <div class="prog">
+          <div class="bar" role="progressbar" aria-label="Şarkı ilerlemesi" id="bar"><div class="fill" id="fill"></div></div>
+          <div class="times"><span id="tNow">0:00</span><span id="tEnd">0:00</span></div>
+        </div>
+        <a class="link" id="spLink" href="#" target="_blank" rel="noopener">Spotify'da aç</a>
+      </div>
+
+      <div id="spOff" class="empty">
+        <div class="vinyl"></div>
+        <strong>Şu an sessizlik var</strong>
+        <span>Spotify kapalı. Bir şarkı başlayınca burada canlı olarak belirecek.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot" id="foot"><span class="p"></span><span id="footTxt">Canlı veri bağlanıyor…</span></div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const USER_ID = "756105070361444382";
+  const API = "https://api.lanyard.rest/v1/users/" + USER_ID;
+  const FALLBACK_AVATAR = "a_8bcc357d2eba72bcaca9286cd770afc1";
+  const FALLBACK_NAME = "𝕸𝖚𝖘𝖙𝖆𝖋𝖆𝖆(Evelynn OTP)";
+  const POLL_MS = 5000;
+
+  const STATUS = {
+    online:  { c: "#23a55a", g: "35,165,90",  t: "Çevrimiçi" },
+    idle:    { c: "#f0b232", g: "240,178,50", t: "Boşta" },
+    dnd:     { c: "#f23f43", g: "242,63,67",  t: "Rahatsız etmeyin" },
+    offline: { c: "#80848e", g: "139,92,255", t: "Çevrimdışı" }
+  };
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const fmt = ms => { ms = Math.max(0, Math.floor(ms / 1000)); return Math.floor(ms / 60) + ":" + String(ms % 60).padStart(2, "0"); };
+
+  /* ---------- Avatar (GIF -> PNG fallback) ---------- */
+  let lastAvatar = "";
+  function setAvatar(hash, id) {
+    const key = id + hash;
+    if (key === lastAvatar) return;
+    lastAvatar = key;
+    const img = $("avatar");
+    const base = `https://cdn.discordapp.com/avatars/${id}/${hash}`;
+    const animated = hash.startsWith("a_");
+    let step = 0;
+    img.onerror = () => {
+      step++;
+      if (step === 1 && animated) img.src = base + ".png?size=256";
+      else if (step <= 2) img.src = "https://cdn.discordapp.com/embed/avatars/0.png";
+      else img.onerror = null;
     };
+    img.src = base + (animated ? ".gif" : ".png") + "?size=256";
+  }
 
-    function fmt(ms) {
-      const s = Math.max(0, Math.floor(ms / 1000));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${String(r).padStart(2, "0")}`;
-    }
+  /* ---------- Durum ---------- */
+  function setStatus(s) {
+    const st = STATUS[s] || STATUS.offline;
+    root.style.setProperty("--st", st.c);
+    root.style.setProperty("--glow", st.g);
+    const dot = $("dot");
+    dot.className = "dot " + (STATUS[s] ? s : "offline");
+    $("stText").textContent = st.t;
+  }
 
-    async function refresh() {
-      try {
-        const res = await fetch(apiUrl, { cache: "no-store" });
-        const json = await res.json();
-        if (!json.success) return;
+  /* ---------- Spotify ---------- */
+  let sp = null;            // aktif şarkı verisi
+  let spKey = "";           // şarkı değişimini yakalamak için
+  let clockSkew = 0;        // sunucu-istemci saat farkı (kaba)
 
-        const d = json.data;
-        const user = d.discord_user;
+  function setSpotify(data) {
+    const on = !!data;
+    $("spOn").classList.toggle("hidden", !on);
+    $("spOff").classList.toggle("hidden", on);
+    $("spCard").classList.toggle("live", on);
+    document.querySelector(".vinyl").style.animationPlayState = "paused";
+    if (!on) { sp = null; spKey = ""; return; }
 
-        document.getElementById("username").textContent =
-          user.global_name || user.display_name || user.username;
+    const key = data.track_id + ":" + data.timestamps.start;
+    sp = { start: data.timestamps.start, end: data.timestamps.end };   // sayaç her zaman güncel zaman damgasını kullanır
 
-        const tagEl = document.getElementById("tag");
-        if (user.primary_guild && user.primary_guild.tag) {
-          tagEl.textContent = user.primary_guild.tag;
-          tagEl.hidden = false;
-        } else {
-          tagEl.hidden = true;
-        }
-
-        const avatarEl = document.getElementById("avatar");
-        if (user.avatar) {
-          const ext = user.avatar.startsWith("a_") ? "gif" : "png";
-          const url = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=256`;
-          avatarEl.onerror = () => {
-            avatarEl.onerror = null;
-            avatarEl.src = `https://cdn.discordapp.com/embed/avatars/0.png`;
-          };
-          avatarEl.src = url;
-        } else {
-          avatarEl.src = `https://cdn.discordapp.com/embed/avatars/0.png`;
-        }
-
-        const dotEl = document.getElementById("dot");
-        dotEl.style.background = statusColors[d.discord_status] || statusColors.offline;
-        document.getElementById("status").textContent =
-          `@${user.username} · ${d.discord_status}`;
-
-        const sp = d.spotify;
-        const trackEl = document.getElementById("track");
-        const artistEl = document.getElementById("artist");
-        const coverEl = document.getElementById("cover");
-        const progEl = document.getElementById("progress");
-        const elapsedEl = document.getElementById("elapsed");
-        const durationEl = document.getElementById("duration");
-
-        if (sp) {
-          trackEl.textContent = sp.song;
-          artistEl.textContent = sp.artist;
-          if (sp.album_art_url) coverEl.src = sp.album_art_url;
-
-          const start = sp.timestamps.start;
-          const end = sp.timestamps.end;
-          const total = Math.max(1, end - start);
-          const elapsed = Math.max(0, Math.min(total, Date.now() - start));
-          const pct = (elapsed / total) * 100;
-
-          progEl.style.width = `${pct}%`;
-          elapsedEl.textContent = fmt(elapsed);
-          durationEl.textContent = fmt(total);
-        } else {
-          trackEl.textContent = "Şu an bir şey çalmıyor";
-          artistEl.textContent = "Spotify kapalı veya gizli";
-          coverEl.removeAttribute("src");
-          progEl.style.width = "0%";
-          elapsedEl.textContent = "0:00";
-          durationEl.textContent = "0:00";
-        }
-      } catch (e) {
-        document.getElementById("status").textContent = "Veri alınamadı";
+    if (key !== spKey) {          // yeni şarkı (ya da tekrar/ileri-geri sarma)
+      const trackChanged = !spKey || spKey.split(":")[0] !== data.track_id;
+      spKey = key;
+      $("song").textContent = data.song || "Bilinmeyen şarkı";
+      $("artist").textContent = (data.artist || "").replace(/;\s*/g, ", ");
+      $("album").textContent = data.album || "";
+      $("song").title = $("song").textContent;
+      $("tEnd").textContent = fmt(sp.end - sp.start);
+      $("spLink").href = data.track_id ? "https://open.spotify.com/track/" + data.track_id : "https://open.spotify.com";
+      $("spLink").classList.toggle("hidden", !data.track_id);
+      const img = $("artImg");
+      if (data.album_art_url) { img.src = data.album_art_url; $("spBg").style.backgroundImage = `url("${data.album_art_url}")`; }
+      if (trackChanged) {
+        [$("art"), $("txt")].forEach(el => { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); });
+        document.title = "♪ " + (data.song || "") + " · shewlande";
       }
     }
+  }
+  function tick() {
+    if (sp) {
+      const now = Date.now() + clockSkew;
+      const total = sp.end - sp.start;
+      const el = Math.min(Math.max(now - sp.start, 0), total);
+      const pct = total > 0 ? el / total * 100 : 0;
+      $("fill").style.width = pct + "%";
+      $("tNow").textContent = fmt(el);
+      $("bar").setAttribute("aria-valuenow", Math.round(pct));
+      if (now > sp.end + 4000) poll();   // şarkı bitti: hemen yeni veriyi çek
+    }
+    requestAnimationFrame(tick);
+  }
 
-    refresh();
-    setInterval(refresh, 3000);
-  </script>
+  /* ---------- Veri çekme ---------- */
+  let busy = false, fails = 0;
+  async function poll() {
+    if (busy) return; busy = true;
+    try {
+      const res = await fetch(API, { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      const j = await res.json();
+      if (!j.success) throw new Error("api");
+      const d = j.data, u = d.discord_user || {};
+      document.body.classList.remove("skeleton");
+
+      setAvatar(u.avatar || FALLBACK_AVATAR, u.id || USER_ID);
+      $("name").textContent = u.global_name || FALLBACK_NAME;
+      $("user").textContent = "@" + (u.username || "shewlande");
+      const tag = u.primary_guild && u.primary_guild.tag;
+      $("clanTag").textContent = tag || "ƤƝƘ";
+      setStatus(d.discord_status);
+
+      const cs = (d.activities || []).find(a => a.type === 4);
+      $("custom").textContent = cs ? [cs.emoji && cs.emoji.name, cs.state].filter(Boolean).join(" ") : "";
+
+      setSpotify(d.listening_to_spotify ? d.spotify : null);
+      fails = 0;
+      $("foot").classList.remove("err");
+      $("footTxt").textContent = "Canlı · her 5 saniyede güncellenir";
+    } catch (e) {
+      fails++;
+      document.body.classList.remove("skeleton");
+      if (!lastAvatar) setAvatar(FALLBACK_AVATAR, USER_ID);
+      $("foot").classList.add("err");
+      $("footTxt").textContent = "Bağlantı kesildi, yeniden deneniyor…";
+    } finally { busy = false; }
+  }
+  (function loop() { poll().finally(() => setTimeout(loop, Math.min(POLL_MS * (1 + fails), 30000))); })();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+  requestAnimationFrame(tick);
+
+  /* ---------- 3B eğim + imleç ışığı ---------- */
+  const cur = $("cursor");
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; root.style.setProperty("--mx", mx / innerWidth); root.style.setProperty("--my", my / innerHeight); });
+  (function glow() { cx += (mx - cx) * .12; cy += (my - cy) * .12; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(glow); })();
+  document.querySelectorAll(".tilt").forEach(card => {
+    const shine = card.querySelector(".shine");
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = `rotateX(${(.5 - y) * 12}deg) rotateY(${(x - .5) * 14}deg) scale(1.02)`;
+      shine.style.setProperty("--sx", x); shine.style.setProperty("--sy", y);
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+
+  /* ---------- Yıldız alanı (fareye göre parallax) ---------- */
+  const cv = $("sky"), ctx = cv.getContext("2d");
+  let W, H, stars = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  function size() {
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    const n = Math.min(260, Math.floor(innerWidth * innerHeight / 7000));
+    stars = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), z: Math.random() * .9 + .1, p: Math.random() * 6.28, s: Math.random() * 1.4 + .3 }));
+  }
+  addEventListener("resize", size); size();
+  const shoot = { on: false, x: 0, y: 0, l: 0 };
+  setInterval(() => { if (!shoot.on && !document.hidden) Object.assign(shoot, { on: true, x: Math.random() * W * .7, y: Math.random() * H * .4, l: 0 }); }, 3800);
+  let t = 0;
+  (function draw() {
+    t += .016; ctx.clearRect(0, 0, W, H);
+    const ox = (mx / innerWidth - .5), oy = (my / innerHeight - .5);
+    for (const s of stars) {
+      const px = ((s.x + ox * .03 * s.z + t * .002 * s.z) % 1 + 1) % 1 * W;
+      const py = (s.y + oy * .03 * s.z) * H;
+      const a = .35 + .65 * Math.abs(Math.sin(t * s.z + s.p));
+      ctx.globalAlpha = a; ctx.fillStyle = s.z > .7 ? "#bff7ff" : s.z > .4 ? "#fff" : "#d4c4ff";
+      ctx.beginPath(); ctx.arc(px, py, s.s * s.z * dpr, 0, 6.283); ctx.fill();
+    }
+    if (shoot.on) {
+      shoot.l += 22 * dpr; const x = shoot.x + shoot.l, y = shoot.y + shoot.l * .55;
+      const g = ctx.createLinearGradient(x, y, x - 180 * dpr, y - 100 * dpr);
+      g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 2 * dpr;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 180 * dpr, y - 100 * dpr); ctx.stroke();
+      if (x > W + 200 || y > H + 200) shoot.on = false;
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
 </body>
 </html>

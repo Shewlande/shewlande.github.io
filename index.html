@@ -6,6 +6,7 @@
 <title>shewlande</title>
 <meta name="description" content="shewlande: canlı Discord durumu ve Spotify.">
 <meta name="theme-color" content="#07050f">
+<script>try{if(sessionStorage.getItem("booted"))document.documentElement.classList.add("booted")}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌌%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -169,6 +170,36 @@ h1:hover{animation:sheen 6s ease-in-out infinite,glitch .35s steps(2) 2}
 .moon{position:absolute;right:-34px;top:-38px;width:190px;height:190px;border-radius:50%;box-shadow:inset -34px 14px 0 0 rgba(214,226,255,.42);transform:rotate(-12deg);filter:drop-shadow(0 0 18px rgba(150,180,255,.5));pointer-events:none}
 .moon::after{content:"";position:absolute;inset:-60px;background:radial-gradient(closest-side,rgba(120,150,255,.22),transparent)}
 .otp.max{background:linear-gradient(135deg,#f3f8ff,#b8c8ff 50%,#cfa9ff);color:#1a1240;box-shadow:0 0 18px rgba(150,180,255,.6);letter-spacing:.1em}
+/* BOOT / CURSOR / PALETTE / GOD MODE */
+:root{--a1:139,92,255;--a2:255,61,139;--a3:92,242,255}
+.aurora i:nth-child(1){background:radial-gradient(closest-side,rgba(var(--a1),.9),transparent)}
+.aurora i:nth-child(2){background:radial-gradient(closest-side,rgba(var(--a2),.7),transparent)}
+.aurora i:nth-child(3){background:radial-gradient(closest-side,rgba(var(--a3),.55),transparent)}
+#boot{position:fixed;inset:0;z-index:100;background:#05030c;display:grid;place-items:center;padding:24px;font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;animation:bootfail .01s 9s forwards}
+html.booted #boot{display:none}
+#boot::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+#boot pre{width:min(520px,100%);font-size:14px;line-height:1.75;color:#7dffb2;text-shadow:0 0 8px rgba(125,255,178,.7);white-space:pre-wrap;min-height:13em;font-family:inherit}
+#boot pre i{font-style:normal;color:var(--ice);text-shadow:0 0 10px var(--ice)}
+#boot .skip{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim)}
+#boot.off{animation:crt .75s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes crt{0%{filter:brightness(1)}35%{filter:brightness(3.5)}70%{transform:scaleY(.006);filter:brightness(5)}100%{transform:scaleY(.006) scaleX(0);opacity:0}}
+@keyframes bootfail{to{opacity:0;visibility:hidden}}
+.caret{display:inline-block;width:.6em;height:1.1em;background:#7dffb2;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+html.nc,html.nc *{cursor:none!important}
+.nc-dot,.nc-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99;will-change:transform}
+.nc-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px var(--ice),0 0 30px 6px var(--violet)}
+.nc-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid rgba(92,242,255,.7);transition:width .25s,height .25s,margin .25s,border-color .25s,background .25s}
+.nc-ring.hot{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:var(--pink);background:rgba(255,61,139,.12)}
+.nc-rip{position:fixed;z-index:99;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--ice);animation:rip .8s ease-out forwards}
+@keyframes rip{to{transform:scale(14);opacity:0;border-color:var(--pink)}}
+#god{position:fixed;inset:0;z-index:98;display:none;place-items:center;pointer-events:none;text-align:center;font-family:ui-monospace,"SF Mono",Consolas,monospace}
+html.god #god{display:grid}
+#god b{display:block;font-size:clamp(34px,12vw,96px);font-weight:900;letter-spacing:.08em;color:#fff;text-shadow:-3px 0 var(--pink),3px 0 var(--ice),0 0 40px var(--violet);animation:gl .18s steps(2) infinite}
+#god small{display:block;margin-top:12px;font-size:13px;letter-spacing:.3em;color:var(--ice)}
+@keyframes gl{50%{transform:translate(4px,-2px) skewX(6deg)}}
+html.god main{animation:shake .09s linear infinite}
+@keyframes shake{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
 .foot{position:relative;z-index:2;text-align:center;font-size:12px;color:var(--dim);margin-top:4px}
 .foot .p{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1ed760;margin-right:6px;animation:ping2 1.6s ease-in-out infinite}
 .foot.err .p{background:var(--pink);animation:none}
@@ -180,6 +211,7 @@ h1:hover{animation:sheen 6s ease-in-out infinite,glitch .35s steps(2) 2}
 </style>
 </head>
 <body class="skeleton">
+<div id="boot" aria-hidden="true"><pre id="bootTxt"></pre><div class="skip">click or press any key to skip</div></div>
 <canvas id="sky"></canvas>
 <div class="aurora"><i></i><i></i><i></i></div>
 <div class="floor"></div>
@@ -640,6 +672,146 @@ const GENSHIN_CONFIG = {
       if (e.isIntersecting) { wrap.classList.add("in"); countUp(); o.disconnect(); }
     }), { threshold: .15 }).observe(wrap);
   } else wrap.classList.add("in");
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id), root = document.documentElement;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const mk = c => { const d = document.createElement("div"); d.className = c; document.body.appendChild(d); return d; };
+
+  /* ---------- 1. Boot sequence ---------- */
+  const boot = $("boot");
+  function endBoot() {
+    if (!boot.isConnected || boot.classList.contains("off")) return;
+    boot.classList.add("off");
+    try { sessionStorage.setItem("booted", "1"); } catch (e) {}
+    setTimeout(() => boot.remove(), 800);
+  }
+  if (root.classList.contains("booted") || calm) boot.remove();
+  else {
+    const lines = ["> booting shewlande.os v9.9", "> verifying identity ........ shewlande", "> discord uplink ............ OK", "> spotify stream ............ OK", "> aurora engine ............. ONLINE", "> access level .............. GOD", "", "> welcome back, operator."];
+    const pre = $("bootTxt");
+    let shown = "", li = 0, ci = 0;
+    const draw = () => { pre.innerHTML = shown.replace(/\b(OK|ONLINE|GOD)\b/g, "<i>$1</i>") + '<span class="caret"></span>'; };
+    (function type() {
+      if (!boot.isConnected || boot.classList.contains("off")) return;
+      if (li >= lines.length) { setTimeout(endBoot, 450); return; }
+      const l = lines[li];
+      if (ci < l.length) { shown += l[ci++]; draw(); setTimeout(type, 7); }
+      else { shown += "\n"; li++; ci = 0; draw(); setTimeout(type, 110); }
+    })();
+    ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, endBoot, { once: true }));
+  }
+
+  /* ---------- 2. Neon cursor, trail, ripples ---------- */
+  function ripple(x, y) { const r = mk("nc-rip"); r.style.left = x + "px"; r.style.top = y + "px"; r.addEventListener("animationend", () => r.remove()); }
+  if (!calm) addEventListener("pointerdown", e => ripple(e.clientX, e.clientY));
+  if (fine && !calm) {
+    root.classList.add("nc");
+    const dot = mk("nc-dot"), ring = mk("nc-ring");
+    const tc = document.createElement("canvas");
+    tc.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99";
+    document.body.appendChild(tc);
+    const tx = tc.getContext("2d"), D = Math.min(devicePixelRatio || 1, 2);
+    const fit = () => { tc.width = innerWidth * D; tc.height = innerHeight * D; };
+    addEventListener("resize", fit); fit();
+    let x = -100, y = -100, rx = x, ry = y, pts = [];
+    addEventListener("pointermove", e => {
+      x = e.clientX; y = e.clientY; pts.push({ x, y, t: performance.now() });
+      ring.classList.toggle("hot", !!(e.target.closest && e.target.closest("a,button")));
+    });
+    (function loop(now) {
+      rx += (x - rx) * .18; ry += (y - ry) * .18;
+      dot.style.transform = `translate(${x}px,${y}px)`;
+      ring.style.transform = `translate(${rx}px,${ry}px)`;
+      pts = pts.filter(p => now - p.t < 450);
+      tx.clearRect(0, 0, tc.width, tc.height);
+      tx.lineCap = "round";
+      for (let i = 1; i < pts.length; i++) {
+        const a = 1 - (now - pts[i].t) / 450;
+        tx.strokeStyle = `hsla(${190 + (1 - a) * 140},100%,65%,${a})`;
+        tx.lineWidth = 6 * a * D;
+        tx.beginPath(); tx.moveTo(pts[i - 1].x * D, pts[i - 1].y * D); tx.lineTo(pts[i].x * D, pts[i].y * D); tx.stroke();
+      }
+      requestAnimationFrame(loop);
+    })(performance.now());
+  }
+
+  /* ---------- 3. Aurora follows the album art ---------- */
+  const DEF = [[139, 92, 255], [255, 61, 139], [92, 242, 255]];
+  let cur = DEF.map(a => a.slice()), base = DEF, tok = 0;
+  const apply = () => cur.forEach((c, i) => root.style.setProperty("--a" + (i + 1), c.map(Math.round).join(",")));
+  function tweenTo(target) {
+    const from = cur.map(a => a.slice()), t0 = performance.now(), my = ++tok;
+    (function f(t) {
+      if (my !== tok) return;
+      const p = Math.min((t - t0) / 1200, 1);
+      cur = from.map((a, i) => a.map((v, j) => v + (target[i][j] - v) * p));
+      apply(); if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  const hsl = (h, s, l) => { h = (((h % 360) + 360) % 360) / 360; const a = s * Math.min(l, 1 - l);
+    const f = n => { const k = (n + h * 12) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+    return [f(0), f(8), f(4)].map(v => Math.round(v * 255)); };
+  function extract(url) {
+    return new Promise(res => {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      im.onerror = () => res(null);
+      im.onload = () => {
+        try {
+          const c = document.createElement("canvas"); c.width = c.height = 20;
+          const g = c.getContext("2d"); g.drawImage(im, 0, 0, 20, 20);
+          const d = g.getImageData(0, 0, 20, 20).data;
+          let R = 0, G = 0, B = 0, W = 0;
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i] / 255, gg = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+            const w = (mx - mn) * (1 - Math.abs(mx + mn - 1)) + .01;
+            R += r * w; G += gg * w; B += b * w; W += w;
+          }
+          R /= W; G /= W; B /= W;
+          const mx = Math.max(R, G, B), mn = Math.min(R, G, B), dd = mx - mn;
+          if (dd < .08) return res(null);               // gray cover: keep default palette
+          const h = (mx === R ? ((G - B) / dd) % 6 : mx === G ? (B - R) / dd + 2 : (R - G) / dd + 4) * 60;
+          res([hsl(h, .85, .6), hsl(h + 50, .85, .6), hsl(h - 50, .8, .6)]);
+        } catch (e) { res(null); }
+      };
+      im.src = url;
+    });
+  }
+  let lastUrl = "", godT = null;
+  const img = $("artImg");
+  async function onArt() {
+    const u = img.getAttribute("src");
+    if (!u || u === lastUrl) return;
+    lastUrl = u;
+    base = (await extract(u)) || DEF;
+    if (u === lastUrl && !godT) tweenTo(base);
+  }
+  new MutationObserver(onArt).observe(img, { attributes: true, attributeFilter: ["src"] });
+  new MutationObserver(() => {
+    if ($("spOn").classList.contains("hidden")) { lastUrl = ""; base = DEF; if (!godT) tweenTo(DEF); }
+  }).observe($("spOn"), { attributes: true, attributeFilter: ["class"] });
+
+  /* ---------- 4. GOD MODE (Konami code or tap the avatar 7 times) ---------- */
+  const gd = document.createElement("div");
+  gd.id = "god"; gd.innerHTML = "<div><b>GOD MODE</b><small>ACCESS GRANTED · OPERATOR</small></div>";
+  document.body.appendChild(gd);
+  function god() {
+    if (godT) return;
+    root.classList.add("god");
+    let h = Math.random() * 360;
+    godT = setInterval(() => { h += 47; ++tok; cur = [hsl(h, .9, .55), hsl(h + 120, .9, .55), hsl(h + 240, .9, .55)]; apply(); }, 130);
+    for (let i = 0; i < 6; i++) setTimeout(() => ripple(Math.random() * innerWidth, Math.random() * innerHeight), i * 250);
+    setTimeout(() => { clearInterval(godT); godT = null; root.classList.remove("god"); tweenTo(base); }, 4200);
+  }
+  const K = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  let ki = 0;
+  addEventListener("keydown", e => { ki = e.key.toLowerCase() === K[ki] ? ki + 1 : (e.key.toLowerCase() === K[0] ? 1 : 0); if (ki === K.length) { ki = 0; god(); } });
+  let taps = 0, tapT;
+  $("avatar").addEventListener("click", () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 2000); if (taps >= 7) { taps = 0; god(); } });
 })();
 </script>
 </body>
